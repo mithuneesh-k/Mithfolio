@@ -1,0 +1,70 @@
+{
+  "technical": [
+    {
+      "id": "ai",
+      "title": "AI & Machine Intelligence",
+      "icon": "BrainCircuit",
+      "skills": [
+        { "name": "Vision Language Models", "desc": "CLIP, Qwen2.5-VL", "icon": "Cpu" },
+        { "name": "Gemini Ecosystem", "desc": "Google Certified", "icon": "BrainCircuit" },
+        { "name": "Computer Vision", "desc": "OpenCV University", "icon": "Globe" }
+      ]
+    },
+    {
+      "id": "engineering",
+      "title": "Core Engineering",
+      "icon": "Code2",
+      "skills": [
+        { "name": "Python Engineering", "desc": "Automation & AI", "logo": "python" },
+        { "name": "Java & C++", "desc": "OOP & Systems", "logo": "java" },
+        { "name": "TypeScript & JS (ES6+)", "desc": "Type-Safe Web Systems", "logo": "typescript" }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "title": "Frameworks & Systems",
+      "icon": "Terminal",
+      "skills": [
+        { "name": "React & Next.js", "desc": "Full-Stack Web", "logo": "react" },
+        { "name": "Express.js", "desc": "Backend & REST APIs", "logo": "express" },
+        { "name": "React Native Expo", "desc": "Mobile Apps", "logo": "react" },
+        { "name": "Tailwind & SQL", "desc": "UI & Databases", "logo": "tailwind" }
+      ]
+    }
+  ],
+  "other": [
+    {
+      "id": "leadership",
+      "title": "Strategic Leadership",
+      "icon": "BarChart3",
+      "skills": [
+        { "name": "Lean Startup", "icon": "Rocket" },
+        { "name": "Business Strategy", "icon": "BarChart3" },
+        { "name": "Project Finance", "icon": "Briefcase" },
+        { "name": "Entrepreneurship", "icon": "Star" }
+      ]
+    },
+    {
+      "id": "languages",
+      "title": "Language Proficiency",
+      "icon": "Languages",
+      "skills": [
+        { "name": "English", "icon": "🇺🇸", "desc": "Duolingo 130 (Prof.)" },
+        { "name": "Tamil", "icon": "🇮🇳", "desc": "Native Proficiency" },
+        { "name": "Kannada", "icon": "🇮🇳", "desc": "Native Proficiency" },
+        { "name": "French", "icon": "🇫🇷", "desc": "Duolingo 14 (Elem.)" }
+      ]
+    },
+    {
+      "id": "professional-impact",
+      "title": "Professional Impact",
+      "icon": "Users",
+      "skills": [
+        { "name": "Public Speaking", "icon": "MessageSquare" },
+        { "name": "Leadership", "icon": "Users" },
+        { "name": "Social Media", "icon": "Zap" },
+        { "name": "Accounting", "icon": "Settings" }
+      ]
+    }
+  ]
+}
