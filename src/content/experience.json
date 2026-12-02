@@ -1,0 +1,23 @@
+[
+  {
+    "id": "airbrain-ai-intern",
+    "role": "AI Developer Intern",
+    "company": "AirBrain",
+    "period": "Dec 2026 — Present (6 mos)",
+    "location": "Coimbatore, TN",
+    "description": "Working as an AI Development Intern building AI agents and AI services.",
+    "skills": ["AI Agents", "AI Services", "Python", "LLMs"],
+    "logo": "AB",
+    "url": "https://airbrain.ai"
+  },
+  {
+    "id": "internshala-campus-ambassador",
+    "role": "Campus Ambassador",
+    "company": "Internshala",
+    "period": "Sep 2025 — Dec 2025 (4 mos)",
+    "location": "Coimbatore, TN · Remote",
+    "description": "Promoted Internshala internships and trainings on campus, drove student registrations, and increased awareness about career opportunities through digital and peer outreach.",
+    "skills": ["Sales", "Brand Ambassador Training", "Marketing", "Digital Outreach"],
+    "logo": "IS"
+  }
+]
