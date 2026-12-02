@@ -1,21 +1,27 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import AnimatedPage from './AnimatedPage';
 import { GitHubCalendar } from 'react-github-calendar';
-import { Activity, Github as GithubIcon, Code2, GitCommit, Trophy, Users, Linkedin } from 'lucide-react';
+import { Activity, Github as GithubIcon, Code2, GitCommit, Trophy, Users } from 'lucide-react';
+import { usePortfolioContent } from '../context/PortfolioContentContext';
+
+const cachedStats = (key, fallback) => {
+  try {
+    const cached = JSON.parse(localStorage.getItem(key) || 'null');
+    return cached && typeof cached === 'object' ? { ...fallback, ...cached, loading: false } : { ...fallback, loading: true };
+  } catch {
+    return { ...fallback, loading: true };
+  }
+};
 
 // Custom hook for aggressive optimization (Caching, Parallel Fetching, Abort Controllers)
-const useLiveStats = () => {
+const useLiveStats = (profile) => {
   const [githubData, setGithubData] = useState(() => {
-    const cached = localStorage.getItem('github_stats');
-    return cached ? { ...JSON.parse(cached), loading: false } : { repos: 0, followers: 0, loading: true };
+    return cachedStats('github_stats', { repos: 0, followers: 0 });
   });
 
   const [leetcodeData, setLeetcodeData] = useState(() => {
-    const cached = localStorage.getItem('leetcode_stats');
-    return cached ? { ...JSON.parse(cached), loading: false } : { solved: 0, easy: 0, medium: 0, hard: 0, loading: true };
+    return cachedStats('leetcode_stats', { solved: 0, easy: 0, medium: 0, hard: 0 });
   });
-
-  const [linkedinData] = useState({ connections: '500+', followers: '1.2K', loading: false });
 
   const abortControllerRef = useRef(null);
 
@@ -30,11 +36,11 @@ const useLiveStats = () => {
     try {
       // 1. Parallelize Network Requests
       const [ghResult, lcResult] = await Promise.allSettled([
-        fetch('https://api.github.com/users/mithuneesh-k', { signal }).then(res => {
+        fetch(`https://api.github.com/users/${profile.githubUsername}`, { signal }).then(res => {
           if (!res.ok) throw new Error('GitHub API Error');
           return res.json();
         }),
-        fetch('https://alfa-leetcode-api.onrender.com/mithuneesh-k/solved', { signal }).then(res => {
+        fetch(`https://alfa-leetcode-api.onrender.com/${profile.leetcodeUsername}/solved`, { signal }).then(res => {
           if (!res.ok) throw new Error('LeetCode API Error');
           return res.json();
         })
@@ -45,7 +51,7 @@ const useLiveStats = () => {
         const ghData = ghResult.value;
         const newGhState = { repos: ghData.public_repos, followers: ghData.followers, loading: false };
         setGithubData(newGhState);
-        localStorage.setItem('github_stats', JSON.stringify(newGhState)); // Cache
+        try { localStorage.setItem('github_stats', JSON.stringify(newGhState)); } catch { /* Storage can be disabled. */ }
       } else if (ghResult.reason.name !== 'AbortError') {
         setGithubData(prev => ({ ...prev, loading: false }));
       }
@@ -54,14 +60,14 @@ const useLiveStats = () => {
       if (lcResult.status === 'fulfilled') {
         const lcData = lcResult.value;
         const newLcState = {
-          solved: lcData.solvedProblem,
-          easy: lcData.easySolved,
-          medium: lcData.mediumSolved,
-          hard: lcData.hardSolved,
+          solved: lcData.solvedProblem ?? 0,
+          easy: lcData.easySolved ?? 0,
+          medium: lcData.mediumSolved ?? 0,
+          hard: lcData.hardSolved ?? 0,
           loading: false
         };
         setLeetcodeData(newLcState);
-        localStorage.setItem('leetcode_stats', JSON.stringify(newLcState)); // Cache
+        try { localStorage.setItem('leetcode_stats', JSON.stringify(newLcState)); } catch { /* Storage can be disabled. */ }
       } else if (lcResult.reason.name !== 'AbortError') {
         setLeetcodeData(prev => ({ ...prev, loading: false }));
       }
@@ -86,11 +92,12 @@ const useLiveStats = () => {
     };
   }, []);
 
-  return { githubData, leetcodeData, linkedinData };
+  return { githubData, leetcodeData };
 };
 
 const Performance = () => {
-  const { githubData, leetcodeData, linkedinData } = useLiveStats();
+  const { profile } = usePortfolioContent();
+  const { githubData, leetcodeData } = useLiveStats(profile);
 
   const explicitTheme = {
     light: ['#f1f5f9', '#bae6fd', '#7dd3fc', '#38bdf8', '#0284c7'],
@@ -138,7 +145,7 @@ const Performance = () => {
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 dark:text-blue-50">Stats</h3>
-                    <p className="text-xs font-semibold text-slate-400">@mithuneesh-k</p>
+                    <p className="text-xs font-semibold text-slate-400">@{profile.githubUsername}</p>
                   </div>
                 </div>
                 <div className="space-y-4 relative z-10">
@@ -173,7 +180,7 @@ const Performance = () => {
                   <div className="w-full overflow-hidden flex justify-end pb-4">
                     <div className="min-w-max p-2">
                       <GitHubCalendar 
-                        username="mithuneesh-k" 
+                        username={profile.githubUsername}
                         theme={explicitTheme}
                         blockSize={14}
                         blockMargin={6}
@@ -187,14 +194,14 @@ const Performance = () => {
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="bg-white dark:bg-blue-950 p-6 rounded-3xl border border-slate-100 dark:border-blue-800 shadow-sm hover:shadow-lg hover:shadow-blue-500/5 transition-all flex items-center justify-center">
                     <img 
-                      src="https://github-readme-streak-stats.herokuapp.com/?user=mithuneesh-k&theme=transparent&hide_border=true&title_color=0f172a&text_color=64748b&icon_color=0284c7" 
+                      src={`https://github-readme-streak-stats.herokuapp.com/?user=${profile.githubUsername}&theme=transparent&hide_border=true&title_color=0f172a&text_color=64748b&icon_color=0284c7`}
                       alt="GitHub Streak" 
                       className="w-full max-w-[400px] object-contain hover:scale-[1.02] transition-transform duration-500" 
                     />
                   </div>
                   <div className="bg-white dark:bg-blue-950 p-6 rounded-3xl border border-slate-100 dark:border-blue-800 shadow-sm hover:shadow-lg hover:shadow-blue-500/5 transition-all flex items-center justify-center">
                     <img 
-                      src="https://github-readme-stats.vercel.app/api/top-langs/?username=mithuneesh-k&layout=compact&theme=transparent&hide_border=true&title_color=0f172a&text_color=64748b" 
+                      src={`https://github-readme-stats.vercel.app/api/top-langs/?username=${profile.githubUsername}&layout=compact&theme=transparent&hide_border=true&title_color=0f172a&text_color=64748b`}
                       alt="Top Languages" 
                       className="w-full max-w-[400px] object-contain hover:scale-[1.02] transition-transform duration-500" 
                     />
@@ -223,7 +230,7 @@ const Performance = () => {
                   </div>
                   <div>
                     <h3 className="font-bold text-slate-900 dark:text-blue-50">Stats</h3>
-                    <p className="text-xs font-semibold text-slate-400">@mithuneesh-k</p>
+                    <p className="text-xs font-semibold text-slate-400">@{profile.leetcodeUsername}</p>
                   </div>
                 </div>
                 <div className="space-y-4 relative z-10">
@@ -263,56 +270,11 @@ const Performance = () => {
                 <h4 className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6">Activity Heatmap & Streak</h4>
                 <div className="w-full flex justify-center items-center rounded-2xl overflow-hidden relative z-10">
                   <img 
-                    src="https://leetcard.jacoblin.cool/mithuneesh-k?ext=heatmap" 
+                    src={`https://leetcard.jacoblin.cool/${profile.leetcodeUsername}?ext=heatmap`}
                     alt="LeetCode Stats" 
                     className="w-full object-contain max-w-[600px] hover:scale-[1.02] transition-transform duration-500"
                   />
                 </div>
-              </div>
-            </div>
-          </div>
-
-          {/* ================= LINKEDIN SECTION ================= */}
-          <div>
-            <div className="flex items-center gap-3 mb-8">
-              <div className="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center">
-                <Linkedin className="w-5 h-5" />
-              </div>
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-blue-50">LinkedIn Network</h3>
-            </div>
-            
-            <div className="grid lg:grid-cols-3 gap-8 items-stretch">
-              {/* LinkedIn Card */}
-              <div className="lg:col-span-1 bg-white dark:bg-blue-950 p-8 rounded-3xl border border-blue-100/50 hover:border-blue-200 transition-all group relative overflow-hidden shadow-sm hover:shadow-xl hover:shadow-blue-500/5">
-                <div className="absolute -right-4 -top-4 w-24 h-24 bg-blue-600/5 rounded-full blur-2xl group-hover:bg-blue-600/10 transition-all"></div>
-                <div className="flex items-center gap-4 mb-8 relative z-10">
-                  <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center shadow-sm border border-blue-100 group-hover:scale-110 transition-transform">
-                    <Linkedin className="w-6 h-6 text-blue-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 dark:text-blue-50">Stats</h3>
-                    <p className="text-xs font-semibold text-slate-400">Connections</p>
-                  </div>
-                </div>
-                <div className="space-y-4 relative z-10">
-                  <div className="flex justify-between items-center pb-4 border-b border-blue-50">
-                    <span className="text-sm font-semibold text-slate-500 dark:text-blue-300 flex items-center gap-2"><Users className="w-4 h-4 text-blue-500"/> Connections</span>
-                    <span className="font-black text-slate-900 dark:text-blue-50 text-lg">{linkedinData.connections}</span>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <span className="text-sm font-semibold text-slate-500 dark:text-blue-300 flex items-center gap-2"><Activity className="w-4 h-4 text-blue-500"/> Followers</span>
-                    <span className="font-black text-slate-900 dark:text-blue-50 text-lg">{linkedinData.followers}</span>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Placeholder for future LinkedIn features */}
-              <div className="lg:col-span-2 bg-white/50 p-8 rounded-3xl border border-slate-100 dark:border-blue-800 border-dashed flex flex-col items-center justify-center text-center">
-                 <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mb-4">
-                   <Activity className="w-8 h-8 text-slate-300" />
-                 </div>
-                 <h4 className="text-slate-500 dark:text-blue-300 font-bold mb-2">More Network Analytics Coming Soon</h4>
-                 <p className="text-slate-400 text-sm max-w-sm">Advanced networking metrics and engagement heatmaps are not currently available via public APIs.</p>
               </div>
             </div>
           </div>
@@ -334,12 +296,12 @@ const Performance = () => {
                 
                 <div className="w-full flex justify-center items-center rounded-2xl overflow-hidden relative z-10">
                   <img 
-                    src="https://duolingo-stats-card.vercel.app/api?username=mithuneesh-k&theme=transparent&hide_border=true" 
+                    src={`https://duolingo-stats-card.vercel.app/api?username=${profile.duolingoUsername}&theme=transparent&hide_border=true`}
                     alt="Duolingo Stats" 
                     className="w-full object-contain max-w-[500px] hover:scale-[1.02] transition-transform duration-500"
                   />
                 </div>
-                <p className="text-xs text-slate-400 mt-4 text-center">Note: If your Duolingo username is not 'mithuneesh-k', you can update the username prop in the source code.</p>
+                <p className="text-xs text-slate-400 mt-4 text-center">Live stats are provided by a third-party service and may occasionally be unavailable.</p>
               </div>
             </div>
           </div>
