@@ -1,80 +1,72 @@
-# Mithuneesh Kanagaraj | Portfolio
+# Mithfolio
 
-A modern, highly interactive personal portfolio website built to showcase my work, skills, and experience as a computer science student exploring AI, Machine Learning, and digital product development.
+Personal portfolio for Mithuneesh Kanagaraj. The site runs on Next.js and Vercel, with Sanity Studio as the authenticated content editor.
 
-## 🚀 Features
+## What you can edit
 
-- **Infinity Mode**: A custom, seamless scroll experience that allows users to continuously scroll through all sections of the portfolio without manual navigation.
-- **Dynamic Animations**: Smooth page transitions and micro-interactions powered by Framer Motion.
-- **Responsive Design**: Fully optimized for both desktop and mobile viewing.
-- **Modern UI**: Clean aesthetics utilizing Tailwind CSS (v4) with custom styling and gradients.
-- **Comprehensive Sections**: 
-  - **Hero**: Introduction and quick contact actions.
-  - **About**: Background and journey.
-  - **Skills**: Technical proficiencies.
-  - **Experience**: Professional timeline and roles.
-  - **Certificates**: Achievements and certifications.
-  - **Projects**: Portfolio of work.
-  - **Performance**: Additional metrics and GitHub contributions.
+Open `/studio` and sign in with the Sanity account added to the project. From the Studio you can edit site settings, projects and case studies, skills, experience, education, and certifications. The Presentation tool previews drafts in the portfolio and supports click-to-edit. Publishing content updates the site without editing React or JSON files.
 
-## 🛠️ Tech Stack
+Each project has its own `/projects/<slug>` page. Project content supports a summary, rich-text overview, case-study sections, role, team, timeline, technologies, verified outcomes, a cover image, screenshots, repository and live links, and search metadata. A new project creates its detail route automatically. The slug is its URL; changing it changes the route.
 
-- **Framework**: [React](https://react.dev/) 19 + [Vite](https://vitejs.dev/)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Routing**: [React Router v7](https://reactrouter.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Icons**: [Lucide React](https://lucide.dev/)
-- **Other Utilities**: `react-github-calendar`
+## Local setup
 
-## 📂 Project Structure
+Requirements: Node.js 22.12 or newer and npm.
 
-```
-src/
-├── assets/         # Static assets like images and fonts
-├── components/     # Reusable UI components and page sections
-│   ├── Hero.jsx, About.jsx, Projects.jsx, etc.
-│   ├── Navbar.jsx, Footer.jsx, PageNav.jsx
-│   └── InfinityScroll.jsx
-├── context/        # React Context providers
-│   ├── InfinityModeContext.jsx
-│   └── InfinityScrollContext.jsx
-├── App.jsx         # Main application component and routing logic
-├── index.css       # Global styles and Tailwind configuration
-└── main.jsx        # Application entry point
-```
+1. Create a Sanity account and project at [sanity.io/manage](https://www.sanity.io/manage). Use a `production` dataset.
+2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SANITY_PROJECT_ID` to the new project's ID. Keep `SANITY_API_READ_TOKEN` server-only. Create a viewer token for draft preview; never give this token write permissions.
+3. In the Sanity project, add `http://localhost:3000` under API → CORS origins and allow credentials.
+4. Install dependencies and start the site:
 
-## 🏁 Getting Started
-
-To get a local copy up and running, follow these simple steps:
-
-### Prerequisites
-
-Ensure you have [Node.js](https://nodejs.org/) installed on your machine.
-
-### Installation
-
-1. Clone the repository
-   ```sh
-   git clone <repository-url>
-   ```
-2. Navigate into the project directory
-   ```sh
-   cd Mithfolio
-   ```
-3. Install dependencies
    ```sh
    npm install
-   ```
-4. Start the development server
-   ```sh
    npm run dev
    ```
 
-## 📜 Available Scripts
+5. Open [http://localhost:3000](http://localhost:3000) for the portfolio or [http://localhost:3000/studio](http://localhost:3000/studio) for the editor.
 
-In the project directory, you can run:
+Until a Sanity project ID is configured, the portfolio uses the existing JSON in `src/content/`. Those files also serve as the one-time source for importing your current content.
 
-- `npm run dev`: Starts the Vite development server.
-- `npm run build`: Builds the app for production to the `dist` folder.
-- `npm run lint`: Runs ESLint to check for code quality issues.
-- `npm run preview`: Locally previews the production build.
+## Import the current content
+
+The import script creates Sanity documents from `src/content/` and uploads the current project cover images. Create a temporary Sanity token with write access, then run the script with that token in the current terminal only:
+
+```powershell
+$env:SANITY_API_WRITE_TOKEN = "your-temporary-write-token"
+npm run content:import
+Remove-Item Env:SANITY_API_WRITE_TOKEN
+```
+
+After confirming the content appears in Studio, revoke the temporary write token. The website only needs the viewer token for draft previews.
+
+## Vercel deployment
+
+Keep the project connected to its Git repository and set these environment variables in Vercel for Preview and Production:
+
+- `NEXT_PUBLIC_SITE_URL` — your public site origin, such as `https://mithfolio.vercel.app`
+- `NEXT_PUBLIC_SANITY_PROJECT_ID` — the Sanity project ID
+- `NEXT_PUBLIC_SANITY_DATASET` — `production`
+- `NEXT_PUBLIC_SANITY_STUDIO_URL` — the Studio URL, usually `https://mithfolio.vercel.app/studio`
+- `SANITY_API_READ_TOKEN` — a Sanity viewer token; do not prefix it with `NEXT_PUBLIC_`
+
+Also add the production site origin to Sanity's CORS origins with credentials enabled. Deploy once after setting the environment variables. Future publishing and draft changes flow through Sanity's live integration; they do not require a source edit or a Git commit.
+
+## Project structure
+
+```text
+app/                         Next.js routes, project pages, Studio, and draft preview endpoints
+sanity/schemas/              Editable content types and validation
+sanity.config.js             Studio, visual preview, and document-to-route mapping
+src/components/              Existing portfolio presentation components
+src/content/                 Local fallback content and import source
+src/lib/portfolioContent.js  Sanity queries and local fallback mapping
+scripts/import-content.mjs   One-time JSON-to-Sanity import
+```
+
+## Commands
+
+- `npm run dev` — run Next.js locally.
+- `npm run build` — build the production site.
+- `npm start` — run the production build locally.
+- `npm run sanity` — run the Sanity CLI Studio tools.
+- `npm run content:import` — import the current local JSON content.
+- `npm run lint` — run ESLint.
