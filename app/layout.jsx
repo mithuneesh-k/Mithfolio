@@ -6,11 +6,13 @@ import { sanityConfigured, sanityReadTokenConfigured } from '../src/lib/sanity';
 import { SanityLive } from '../src/lib/live';
 import { VisualEditing } from 'next-sanity/visual-editing';
 import DisableDraftMode from './components/DisableDraftMode';
+import { getSiteUrl } from '../src/lib/siteUrl';
 
 export const metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://mithfolio.vercel.app'),
+  metadataBase: new URL(getSiteUrl()),
   title: 'Mithuneesh Kanagaraj | Portfolio',
   description: 'Computer science student building useful software across full-stack development and applied AI.',
+  icons: { icon: '/favicon.png' },
   openGraph: {
     title: 'Mithuneesh Kanagaraj | Portfolio',
     description: 'Selected projects, experience, and work in software engineering and applied AI.',

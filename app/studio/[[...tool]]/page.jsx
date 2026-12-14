@@ -1,7 +1,18 @@
-import { NextStudio } from 'next-sanity/studio';
-import config from '../../../sanity.config';
+import StudioClient from './StudioClient';
 
-export const metadata = { title: 'Content Studio | Mithfolio' };
+export const dynamic = 'force-dynamic';
+
+export const metadata = {
+  title: 'Content Studio | Mithfolio',
+  referrer: 'same-origin',
+  robots: 'noindex',
+};
+
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 export default function StudioPage() {
   if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID) {
@@ -16,5 +27,5 @@ export default function StudioPage() {
     );
   }
 
-  return <NextStudio config={config} />;
+  return <StudioClient />;
 }

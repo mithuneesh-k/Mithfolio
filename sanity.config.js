@@ -2,10 +2,11 @@ import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { defineDocuments, presentationTool } from 'sanity/presentation';
 import { schemaTypes } from './sanity/schemas/index.js';
+import { getSiteUrl } from './src/lib/siteUrl.js';
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || 'setupxxxx';
 const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const siteUrl = getSiteUrl();
 
 export default defineConfig({
   name: 'mithfolio',
