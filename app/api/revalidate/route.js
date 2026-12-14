@@ -6,7 +6,7 @@ export async function POST(request) {
   const authHeader = request.headers.get('authorization');
   const token = authHeader?.replace(/^Bearer\s+/i, '') || request.nextUrl.searchParams.get('secret');
 
-  if (secret && token !== secret) {
+  if ((process.env.NODE_ENV === 'production' && !secret) || (secret && token !== secret)) {
     return NextResponse.json({ message: 'Invalid revalidation secret' }, { status: 401 });
   }
 
