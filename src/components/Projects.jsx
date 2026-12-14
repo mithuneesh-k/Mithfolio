@@ -27,6 +27,7 @@ const languageColors = {
 };
 
 const readCachedRepos = () => {
+  if (typeof window === 'undefined') return [];
   try {
     const cached = JSON.parse(localStorage.getItem('github_repos') || '[]');
     return Array.isArray(cached) ? cached : [];
