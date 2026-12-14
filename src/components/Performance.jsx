@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import AnimatedPage from './AnimatedPage';
 import { GitHubCalendar } from 'react-github-calendar';
 import { Activity, Github as GithubIcon, Code2, GitCommit, Trophy, Users } from 'lucide-react';
@@ -25,7 +25,7 @@ const useLiveStats = (profile) => {
 
   const abortControllerRef = useRef(null);
 
-  const fetchStats = async () => {
+  const fetchStats = useCallback(async () => {
     // Cancel any ongoing requests if a new one fires
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
@@ -76,7 +76,7 @@ const useLiveStats = (profile) => {
         console.error("Critical error in live stats:", error);
       }
     }
-  };
+  }, [profile.githubUsername, profile.leetcodeUsername]);
 
   useEffect(() => {
     fetchStats();
@@ -90,7 +90,7 @@ const useLiveStats = (profile) => {
       clearInterval(interval);
       if (abortControllerRef.current) abortControllerRef.current.abort(); // Cleanup on unmount
     };
-  }, []);
+  }, [fetchStats]);
 
   return { githubData, leetcodeData };
 };
