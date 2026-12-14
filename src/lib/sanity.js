@@ -1,4 +1,5 @@
 import { createClient } from 'next-sanity';
+import { getSiteUrl } from './siteUrl';
 
 export const sanityProjectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 export const sanityDataset = process.env.NEXT_PUBLIC_SANITY_DATASET || 'production';
@@ -11,6 +12,6 @@ export const sanityClient = createClient({
   apiVersion: '2026-07-01',
   useCdn: true,
   stega: {
-    studioUrl: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || `${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/studio`,
+    studioUrl: process.env.NEXT_PUBLIC_SANITY_STUDIO_URL || `${getSiteUrl()}/studio`,
   },
 });
