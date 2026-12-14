@@ -5,6 +5,9 @@ import { Activity, Github as GithubIcon, Code2, GitCommit, Trophy, Users } from 
 import { usePortfolioContent } from '../context/PortfolioContentContext';
 
 const cachedStats = (key, fallback) => {
+  if (typeof window === 'undefined') {
+    return { ...fallback, loading: true };
+  }
   try {
     const cached = JSON.parse(localStorage.getItem(key) || 'null');
     return cached && typeof cached === 'object' ? { ...fallback, ...cached, loading: false } : { ...fallback, loading: true };
