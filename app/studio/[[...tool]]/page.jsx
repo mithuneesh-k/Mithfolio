@@ -1,5 +1,7 @@
 import StudioClient from './StudioClient';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata = {
   title: 'Content Studio | Mithfolio',
   referrer: 'same-origin',
