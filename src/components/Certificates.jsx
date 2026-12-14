@@ -1,114 +1,152 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import AnimatedPage from './AnimatedPage';
-import { Award, CheckCircle2, Star, ExternalLink } from 'lucide-react';
+import { Award, Trophy, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { usePortfolioContent } from '../context/PortfolioContentContext';
+import hackathonsData from '../content/hackathons.json';
 
-const Certificates = () => {
-  const certifications = [
-    {
-      title: 'Gemini Certified Student (K12)',
-      org: 'Google',
-      date: 'Apr 2026',
-      id: '457325398',
-      skills: ['AI Prompting', 'Prompt Engineering'],
-      highlight: null,
-      link: 'https://edu.exceedlms.com/student/award/JJXeZhNvUrqeqRx3BipZE3Rw'
-    },
-    {
-      title: 'Vidamuyarchi Startup Bootcamp',
-      org: 'Sri Shakthi Institute of Engineering and Technology',
-      date: 'Mar 2026',
-      id: null,
-      skills: ['Lean Startup', 'Business Development'],
-      highlight: 'Shortlisted: Top 7 out of 25 Startup Ideas',
-      link: null
-    },
-    {
-      title: 'Vision Language Models (VLM) Bootcamp',
-      org: 'OpenCV University',
-      date: 'Jan 2026',
-      id: 'af97e072b819436e9ca8662d01d7e9d1',
-      skills: ['CLIP', 'Qwen2.5-VL', 'Zero-Shot Learning', 'Computer Vision'],
-      highlight: 'Certificate of Excellence (Grade: 96%)',
-      link: 'https://courses.opencv.org/certificates/af97e072b819436e9ca8662d01d7e9d1'
-    },
-    {
-      title: 'Python Developer',
-      org: 'Sololearn',
-      date: 'Oct 2025',
-      id: null,
-      skills: ['Python Programming'],
-      highlight: null,
-      link: 'https://api2.sololearn.com/v2/certificates/CC-VDJYAMPI/image/png?t=638952483362547553'
-    },
-    {
-      title: 'Young Professional',
-      org: 'TCS iON',
-      date: 'Jul 2025',
-      id: '240640-28642455-1016',
-      skills: ['Communication', 'Accounting', 'Business Ethics'],
-      highlight: 'Career Edge Specialization',
-      link: null
-    },
-    {
-      title: 'Prompt Engineering',
-      org: 'Great Learning',
-      date: 'Jul 2025',
-      id: null,
-      skills: ['Prompt Engineering', 'Generative AI'],
-      highlight: null,
-      link: 'https://www.mygreatlearning.com/certificate/BGOVANNT'
-    }
-  ];
+const AchievementCarousel = ({ title, items = [], icon: Icon }) => { // eslint-disable-line no-unused-vars
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (items.length <= 1) return;
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % items.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [items.length]);
+
+  const current = items[index];
+  if (!current) return null;
 
   return (
-    <AnimatedPage className="min-h-[calc(100vh-80px)] py-20 bg-white dark:bg-blue-950 text-slate-900 dark:text-blue-50">
-      <div className="container mx-auto px-6 max-w-5xl">
-        <div className="text-center mb-16">
-          <h2 className="text-sm font-bold tracking-[0.3em] text-primary-blue uppercase mb-4 text-center mx-auto">Credentials</h2>
-          <h3 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-blue-50">Professional Certifications</h3>
-        </div>
-        
-        <div className="grid gap-6">
-          {certifications.map((cert, idx) => (
-            <div key={idx} className="group flex flex-col md:flex-row md:items-center justify-between p-8 rounded-3xl border border-slate-100 dark:border-blue-800 bg-white dark:bg-blue-950 hover:bg-slate-50 dark:bg-blue-900/50 hover:border-primary-blue/30 transition-all shadow-sm hover:shadow-xl relative overflow-hidden">
-              {cert.highlight && (
-                <div className="absolute top-0 right-0 bg-primary-blue text-white text-[10px] font-black uppercase px-4 py-1 rounded-bl-xl tracking-widest flex items-center gap-1">
-                  <Star className="w-3 h-3 fill-white" /> {cert.highlight}
-                </div>
-              )}
-              
-              <div className="flex items-center gap-6">
-                <div className="w-14 h-14 rounded-2xl bg-secondary-blue flex items-center justify-center text-primary-blue group-hover:scale-110 transition-transform shadow-inner">
-                  <Award className="w-7 h-7" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-3 mb-1">
-                     <h4 className="text-xl font-bold text-slate-900 dark:text-blue-50 leading-tight">{cert.title}</h4>
-                     <CheckCircle2 className="w-4 h-4 text-emerald-500 opacity-60" />
-                  </div>
-                  <p className="text-primary-blue font-bold text-sm uppercase tracking-wide">{cert.org}</p>
-                  <p className="text-slate-400 text-xs mt-2 font-mono italic flex items-center flex-wrap gap-2">
-                    {cert.id ? `ID: ${cert.id}` : 'Verified Credential'}
-                    {cert.link && (
-                      <a href={cert.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 ml-1 text-primary-blue hover:text-blue-700 hover:underline not-italic font-sans font-bold transition-colors">
-                        — View Origin <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                  </p>
-                </div>
+    <section className="space-y-5">
+      <div className="flex items-center justify-between">
+        <h3 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-blue-50">
+          {title}
+        </h3>
+
+        {items.length > 1 && (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label={`Previous ${title}`}
+              onClick={() => setIndex((prev) => (prev - 1 + items.length) % items.length)}
+              className="w-9 h-9 rounded-full border border-slate-200 dark:border-blue-800 bg-white dark:bg-blue-950 flex items-center justify-center hover:border-primary-blue transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              aria-label={`Next ${title}`}
+              onClick={() => setIndex((prev) => (prev + 1) % items.length)}
+              className="w-9 h-9 rounded-full border border-slate-200 dark:border-blue-800 bg-white dark:bg-blue-950 flex items-center justify-center hover:border-primary-blue transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Complete Certificate Image with Bottom Overlay */}
+      <div className="relative rounded-3xl border border-slate-200/80 dark:border-blue-800 bg-slate-100 dark:bg-blue-950 overflow-hidden shadow-xl">
+        <img
+          src={current.image}
+          alt={current.title}
+          className="w-full max-h-[520px] object-contain mx-auto block"
+        />
+
+        {/* High-contrast frosted overlay */}
+        <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-slate-950/85 backdrop-blur-md border-t border-white/10">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            {/* Left Icon Badge */}
+            <div className="w-11 h-11 rounded-2xl bg-primary-blue text-white flex items-center justify-center shrink-0 shadow-lg">
+              <Icon className="w-5 h-5" />
+            </div>
+
+            {/* Right Details */}
+            <div className="flex-1 min-w-0 text-white">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-sky-300 mb-0.5">
+                <span>{current.org}</span>
+                <span>·</span>
+                <span>{current.date}</span>
               </div>
 
-              <div className="mt-6 md:mt-0 flex flex-col items-start md:items-end gap-3 border-t md:border-t-0 border-slate-100 dark:border-blue-800 pt-6 md:pt-0">
-                <span className="px-4 py-1.5 rounded-full bg-slate-900 text-white text-xs font-black uppercase tracking-tighter shadow-md">{cert.date}</span>
-                <div className="flex flex-wrap md:justify-end gap-2">
-                  {cert.skills.slice(0, 3).map(skill => (
-                    <span key={skill} className="px-3 py-1 bg-white dark:bg-blue-950 border border-slate-100 dark:border-blue-800 text-slate-500 dark:text-blue-300 text-[10px] font-bold uppercase rounded-md shadow-sm">{skill}</span>
+              <h4 className="text-lg sm:text-xl font-bold truncate text-white">{current.title}</h4>
+
+              {current.description && (
+                <p className="text-xs sm:text-sm text-slate-200/90 line-clamp-2 mt-1">
+                  {current.description}
+                </p>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-2 mt-2.5">
+                <div className="flex flex-wrap gap-1.5">
+                  {(current.skills || []).slice(0, 3).map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/15 text-white backdrop-blur-sm border border-white/15"
+                    >
+                      {skill}
+                    </span>
                   ))}
                 </div>
+
+                {current.link && (
+                  <a
+                    href={current.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-sky-300 hover:text-white"
+                  >
+                    Verify <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {items.length > 1 && (
+        <div className="flex justify-center gap-2">
+          {items.map((item, i) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-label={`Go to ${item.title}`}
+              onClick={() => setIndex(i)}
+              className={`h-2 rounded-full transition-all ${
+                i === index ? 'w-8 bg-primary-blue' : 'w-2 bg-slate-300 dark:bg-blue-800'
+              }`}
+            />
           ))}
         </div>
+      )}
+    </section>
+  );
+};
+
+const Certificates = () => {
+  const { certifications = [] } = usePortfolioContent();
+
+  return (
+    <AnimatedPage className="min-h-[calc(100vh-80px)] py-14 bg-slate-50 dark:bg-blue-900/50 text-slate-900 dark:text-blue-50 relative overflow-hidden">
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div className="absolute -top-[10%] -right-[5%] w-[40%] h-[40%] rounded-full bg-primary-blue/5 blur-[120px]" />
+        <div className="absolute bottom-[10%] -left-[10%] w-[35%] h-[40%] rounded-full bg-indigo-500/5 blur-[100px]" />
+      </div>
+      <div className="container mx-auto px-6 max-w-4xl space-y-12 relative z-10">
+        <AchievementCarousel
+          title="Certifications"
+          items={certifications}
+          icon={Award}
+        />
+
+        <AchievementCarousel
+          title="Hackathons"
+          items={hackathonsData}
+          icon={Trophy}
+        />
       </div>
     </AnimatedPage>
   );

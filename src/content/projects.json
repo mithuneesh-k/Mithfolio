@@ -1,0 +1,88 @@
+[
+  {
+    "id": "inceptron",
+    "title": "Inceptron",
+    "description": "Inceptron is the digital ecosystem for the Computer Science and Engineering department at Sri Shakthi Institute of Engineering and Technology (SIET), Coimbatore. It centralizes student achievement tracking, simplifies hackathon team formation, and runs a real-time leaderboard powered by a structured merit-point system—giving both students and faculty a clear view of technical contributions, competitions, and research milestones.",
+    "whyBuilt": "I built Inceptron because student achievements, hackathon results, and project builds were scattered across spreadsheets and group chats. I wanted our CSE department to have one unified platform where students can discover teammates with complementary skills, get recognized for their work, and stay motivated through a transparent merit-point leaderboard.",
+    "techStack": ["JavaScript", "Next.js", "Tailwind CSS", "Vercel"],
+    "collaborators": ["Mithuneesh Kanagaraj"],
+    "image": "/assets/inceptron.jpg",
+    "liveUrl": "https://siet-inceptron-cse.vercel.app",
+    "repository": "siet-inceptron-cse"
+  },
+  {
+    "id": "intellicredit",
+    "title": "IntelliCredit",
+    "type": "Team Project",
+    "description": "IntelliCredit is an AI-powered credit decision-making engine we built to automate financial document ingestion, verification, and risk analysis. Users can upload PDFs or images of financial records, extract structured indicators, optionally toggle external bureau integrations, and receive a clear, auditable creditworthiness assessment.",
+    "whyBuilt": "We built IntelliCredit to tackle how slow and inconsistent manual credit underwriting can be. By combining document extraction with AI-driven risk scoring, we wanted to demonstrate how financial teams can move from raw unstructured PDFs to explainable credit decisions in seconds.",
+    "techStack": ["Python", "AI / ML", "Gemini API", "Next.js", "Vercel"],
+    "collaborators": ["Mithuneesh Kanagaraj & Team"],
+    "image": "/assets/intellicredit.png",
+    "liveUrl": "https://intelli-credit-v2-phi.vercel.app",
+    "repository": "IntelliCredit"
+  },
+  {
+    "id": "brozer",
+    "title": "BROZER",
+    "type": "Team Project",
+    "description": "BROZER is a lightweight, fast web browsing and productivity utility we built for distraction-free navigation and quick access to everyday developer workflows. It strips away heavy browser chrome and background clutter so you can focus on reading, testing, and navigating efficiently.",
+    "whyBuilt": "We built BROZER to experiment with custom browser tooling and streamline our daily web workflow. Traditional browsers ship with dozens of features most developers rarely touch, so we wanted to build a minimal, purposeful alternative tailored to speed and focus.",
+    "techStack": ["JavaScript", "HTML", "CSS", "Web APIs"],
+    "collaborators": ["Mithuneesh Kanagaraj & Team"],
+    "image": "/assets/Mithfolio-1.png",
+    "repository": "BROZER"
+  },
+  {
+    "id": "attmate",
+    "title": "AttMate",
+    "description": "AttMate is an AI-powered full-stack mobile application that lets teachers manage class attendance through a natural-language chat interface. Instead of tapping through long lists or maintaining manual spreadsheets, instructors can simply type or speak attendance updates and query student records conversationally.",
+    "whyBuilt": "I built AttMate after seeing how much valuable lecture time gets lost to manual roll calls and spreadsheet upkeep. Turning attendance into a quick, natural-language chat workflow saves teachers minutes every class while keeping records accurate and searchable.",
+    "techStack": ["Python", "React Native", "Expo", "NLP / AI", "REST API"],
+    "collaborators": ["Mithuneesh Kanagaraj"],
+    "image": "/assets/attmate.png",
+    "repository": "AttMate"
+  },
+  {
+    "id": "healthdrop",
+    "title": "HealthDrop",
+    "description": "HealthDrop is a disease surveillance and public health interface that visualizes regional health hotspots on an interactive map. It aggregates local case reports and presents them geographically so health workers and communities can spot emerging clusters and respond faster.",
+    "whyBuilt": "I built HealthDrop because raw public health tables are hard to interpret quickly. Mapping outbreak and hotspot data onto an interactive geographic view makes trends immediately obvious and helps people understand local health risks at a glance.",
+    "techStack": ["JavaScript", "HTML", "CSS", "Mapping / Geolocation"],
+    "collaborators": ["Mithuneesh Kanagaraj"],
+    "image": "/assets/healthdrop-1.png",
+    "repository": "HealthDrop"
+  },
+  {
+    "id": "filmpedia",
+    "title": "FilmPedia",
+    "description": "FilmPedia is a movie discovery web app organized around curated genres—including Superhero, Anime, Adventure, History, Mythology, and Drama—complete with IMDb ratings, synopses, and instant search so you can quickly pick your next watch.",
+    "whyBuilt": "I built FilmPedia as a clean, fast way to browse curated movie recommendations without getting lost in cluttered streaming-platform menus or endless algorithmic feeds.",
+    "techStack": ["HTML", "CSS", "JavaScript", "Vercel"],
+    "collaborators": ["Mithuneesh Kanagaraj"],
+    "image": "/assets/filmpedia.png",
+    "liveUrl": "https://film-pedia-alpha.vercel.app",
+    "repository": "FilmPedia"
+  },
+  {
+    "id": "mithfolio",
+    "title": "Mithfolio",
+    "description": "Mithfolio is my personal portfolio built with Next.js, Tailwind CSS, Framer Motion, and Sanity CMS. It combines live GitHub and LeetCode telemetry, a Cmd+K command palette, interactive project tabs with recent commit feeds, engineering notes, and auto-playing achievement carousels.",
+    "whyBuilt": "I built Mithfolio to have a fast, self-updating home on the web that reflects what I'm actively shipping—rather than a static resume that goes stale the moment I finish a new project.",
+    "techStack": ["Next.js", "React", "Tailwind CSS", "Framer Motion", "Sanity CMS"],
+    "collaborators": ["Mithuneesh Kanagaraj"],
+    "image": "/assets/Mithfolio-1.png",
+    "liveUrl": "https://mithfolio.vercel.app",
+    "repository": "Mithfolio"
+  },
+  {
+    "id": "tadatasks",
+    "title": "TadaTasks",
+    "description": "TadaTasks is a clean, responsive task manager web application with separate views for active and completed tasks, designed for quick daily organization without unnecessary complexity.",
+    "whyBuilt": "I built TadaTasks early on to practice responsive UI design, clean state management, and utility-first styling by creating a lightweight productivity tool I could use every day.",
+    "techStack": ["HTML", "CSS", "JavaScript", "Bootstrap", "Tailwind CSS"],
+    "collaborators": ["Mithuneesh Kanagaraj"],
+    "image": "/assets/TadaTasks.png",
+    "repository": "TadaTasks"
+  }
+]

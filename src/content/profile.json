@@ -1,0 +1,28 @@
+{
+  "name": "Mithuneesh Kanagaraj",
+  "firstName": "Mithuneesh",
+  "shortName": "Mithuneesh",
+  "location": "Coimbatore, India",
+  "email": "mithuneesh.k@gmail.com",
+  "role": "Computer Science student",
+  "availability": "Available for new projects",
+  "heroHeadline": {
+    "before": "Building software that",
+    "emphasis": "actually helps."
+  },
+  "heroSummary": "a computer science student exploring AI, Machine Learning, and how to build digital products from the ground up.",
+  "about": [
+    "I'm a computer science student who loves building things that work well. Lately, I've been diving deep into Machine Learning and AI, figuring out how to build systems that automate the boring stuff and solve real problems.",
+    "For me, coding is just a tool to get ideas off the ground. Whether I am putting together a mobile app for health tracking or writing a Python script to speed up my own workflow, I care about the details. I like to keep things clean, simple, and useful.",
+    "I'm always trying out new frameworks and tools. Right now, I'm exploring vision-language models and sharpening my full-stack skills. I believe the best way to learn is to build, which is why I spend time working on side projects and joining communities with other builders."
+  ],
+  "footerSummary": "A Computer Science student focused on building clean, efficient, and thoughtful digital solutions across AI and Software Engineering.",
+  "githubUsername": "mithuneesh-k",
+  "leetcodeUsername": "mithuneesh-k",
+  "duolingoUsername": "mithuneesh-k",
+  "socialLinks": {
+    "github": "https://github.com/mithuneesh-k",
+    "linkedin": "https://www.linkedin.com/in/mithuneesh-kanagaraj-b9b220369/",
+    "leetcode": "https://leetcode.com/u/mithuneesh-k/"
+  }
+}

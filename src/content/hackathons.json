@@ -1,0 +1,47 @@
+[
+  {
+    "id": "hacktoberfest-26",
+    "title": "Hacktoberfest 26 — Hack Day Host",
+    "org": "Hacktoberfest · MLH · DigitalOcean",
+    "date": "Oct 27, 2026",
+    "image": "/assets/certificates/hacktoberfest.png",
+    "description": "I hosted Hacktoberfest Hack Day Coimbatore in person at my college, helping fellow students make their first open-source contributions.",
+    "skills": ["Open Source", "Community Leadership", "Git & GitHub", "Event Hosting"]
+  },
+  {
+    "id": "promptwars-gdg-cit-26",
+    "title": "PromptWars x GDG on Campus - CIT",
+    "org": "Google Developer Group · CIT Coimbatore",
+    "date": "Sep 26, 2026",
+    "image": "/assets/certificates/promptwars-gdg-cit-26.png",
+    "description": "I built and deployed an AI prototype using Google Antigravity in a single day, turning an idea into a working demo under hackathon time pressure.",
+    "skills": ["Google Antigravity", "AI Prototyping", "Prompt Engineering", "Rapid Deployment"]
+  },
+  {
+    "id": "india-innovates-26",
+    "title": "India Innovates 2026",
+    "org": "Municipal Corporation of Delhi · Unstop",
+    "date": "2026",
+    "image": "/assets/certificates/india-innovates-26.png",
+    "description": "I competed with Team CODESTREAK representing SIET in India Innovates 2026, collaborating on practical civic-tech solutions.",
+    "skills": ["Civic Tech", "Team Collaboration", "Problem Solving", "Innovation"]
+  },
+  {
+    "id": "gameora-26",
+    "title": "GAMEORA - 2026 (KALAM)",
+    "org": "Sri Shakthi Institute of Engineering & Technology",
+    "date": "Mar 12–14, 2026",
+    "image": "/assets/certificates/gameora-26.png",
+    "description": "I took part in the GAMEORA 2026 Hackathon during KALAM, spending three days building and iterating with my team.",
+    "skills": ["Hackathon", "Rapid Prototyping", "Teamwork"]
+  },
+  {
+    "id": "hackerrank-orchestrate-dec26",
+    "title": "HackerRank Orchestrate — December Edition",
+    "org": "HackerRank",
+    "date": "Dec 2026",
+    "image": "/assets/certificates/hackerrank-orchestrate.gif",
+    "description": "I joined HackerRank Orchestrate (December Edition) to challenge myself with timed coding and problem-solving rounds.",
+    "skills": ["Competitive Programming", "Algorithms", "Problem Solving"]
+  }
+]

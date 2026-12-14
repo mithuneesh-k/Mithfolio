@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sri-shakthi",
+    "school": "Sri Shakthi Institute of Engineering and Technology",
+    "degree": "Bachelor of Engineering - BE, Computer Science",
+    "period": "Sep 2025 — May 2029",
+    "grade": "9.04 CGPA",
+    "details": "Participated in Hackathons and Coding competitions. Member of Coding, Mathematics, Journal, and Startup club.",
+    "logo": "🎓",
+    "clubs": ["Coding Club", "Mathematics Club", "Journal Club", "Startup Club"]
+  },
+  {
+    "id": "vivekananda-vidyalaya",
+    "school": "Vivekananda Vidyalaya",
+    "degree": "High School, Computer Science",
+    "period": "Jun 2023 — May 2025",
+    "grade": "86%",
+    "details": "Focused on core Computer Science foundations and mathematics.",
+    "logo": "🏫",
+    "clubs": []
+  },
+  {
+    "id": "bharath-matriculation",
+    "school": "Bharath Matriculation School",
+    "degree": "SSLC",
+    "period": "Jun 2022 — May 2023",
+    "grade": "92%",
+    "details": "Skills developed: English, English as a Second Language (ESL).",
+    "logo": "📚",
+    "clubs": []
+  }
+]

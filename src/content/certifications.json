@@ -1,0 +1,63 @@
+[
+  {
+    "id": "nptel-cloud-computing",
+    "title": "Cloud Computing (Elite)",
+    "org": "NPTEL · IIT Kharagpur",
+    "date": "Jul–Oct 2026",
+    "credentialId": "NPTEL26CS150S684801047",
+    "highlight": "Elite · 75% Consolidated (25/25 Assignments)",
+    "image": "/assets/certificates/nptel-cloud-computing.png",
+    "description": "I completed this 12-week IIT Kharagpur course on cloud architecture, virtualization, and distributed systems, earning Elite status with a 75% overall score and 25/25 in assignments.",
+    "skills": ["Cloud Computing", "Virtualization", "Distributed Systems", "Cloud Architecture"]
+  },
+  {
+    "id": "opencv-vlm-excellence",
+    "title": "Vision Language Models (VLM) Bootcamp",
+    "org": "OpenCV University",
+    "date": "2026",
+    "highlight": "Certificate of Excellence · 96% Grade",
+    "image": "/assets/certificates/vlm-course.png",
+    "description": "I earned a Certificate of Excellence with a 96% grade by building hands-on multimodal vision-language workflows and exploring image-text alignment.",
+    "skills": ["Vision Language Models", "Multimodal AI", "Computer Vision", "Deep Learning"]
+  },
+  {
+    "id": "opencv-vlm-completion",
+    "title": "Vision Language Models (VLM) Bootcamp — Completion",
+    "org": "OpenCV University",
+    "date": "Jan 15, 2026",
+    "credentialId": "af97e072b819436e9ca8662d01d7e9d1",
+    "image": "/assets/certificates/vlm-bootcamp-opencv.png",
+    "description": "I completed the OpenCV University VLM Bootcamp to get practical experience working with modern multimodal AI models.",
+    "skills": ["Vision Language Models", "OpenCV", "Multimodal AI"]
+  },
+  {
+    "id": "sololearn-java-intermediate",
+    "title": "Java Intermediate",
+    "org": "Sololearn",
+    "date": "May 02, 2026",
+    "credentialId": "CC-V9VVLM0U",
+    "image": "/assets/certificates/java-intermediate.jpg",
+    "description": "I leveled up my Java skills through this course, focusing on object-oriented design, collections, exception handling, and cleaner application structure.",
+    "skills": ["Java", "Object-Oriented Programming", "Data Structures", "Exception Handling"]
+  },
+  {
+    "id": "sololearn-intro-java",
+    "title": "Introduction to Java",
+    "org": "Sololearn",
+    "date": "Jan 09, 2026",
+    "credentialId": "CC-TTGZXEYY",
+    "image": "/assets/certificates/intro-java.jpg",
+    "description": "I built my foundation in Java here—learning core syntax, control flow, arrays, and the basics of object-oriented programming.",
+    "skills": ["Java", "Programming Fundamentals", "Control Flow", "OOP"]
+  },
+  {
+    "id": "sololearn-python-developer",
+    "title": "Python Developer",
+    "org": "Sololearn",
+    "date": "Oct 05, 2025",
+    "credentialId": "CC-VDJYAMPI",
+    "image": "/assets/certificates/python-developer.jpg",
+    "description": "I completed the Python Developer track to sharpen my scripting, data structures, and problem-solving skills in Python.",
+    "skills": ["Python", "Scripting", "Data Structures", "Problem Solving"]
+  }
+]
