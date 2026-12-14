@@ -1,23 +1,7 @@
-import React, { useRef, useEffect, useCallback } from 'react';
-import Hero from './Hero';
-import About from './About';
-import Skills from './Skills';
-import Experience from './Experience';
-import Performance from './Performance';
-import Certificates from './Certificates';
-import Projects from './Projects';
+import { createElement, useRef, useEffect, useCallback } from 'react';
 import Footer from './Footer';
 import { useInfinityScroll } from '../context/InfinityScrollContext';
-
-export const SECTIONS = [
-  { label: 'Home',         path: '/',              Component: Hero         },
-  { label: 'About',        path: '/about',         Component: About        },
-  { label: 'Skills',       path: '/skills',        Component: Skills       },
-  { label: 'Experience',   path: '/experience',    Component: Experience   },
-  { label: 'Performance',  path: '/performance',   Component: Performance  },
-  { label: 'Certificates', path: '/certificates',  Component: Certificates },
-  { label: 'Projects',     path: '/projects',      Component: Projects     },
-];
+import { siteSections as SECTIONS } from '../data/siteSections';
 
 const InfinityScroll = ({ initialPath = '/' }) => {
   const containerRef   = useRef(null);
@@ -154,7 +138,7 @@ const InfinityScroll = ({ initialPath = '/' }) => {
         WebkitOverflowScrolling: 'touch',
       }}
     >
-      {SECTIONS.map(({ label, Component }, i) => (
+      {SECTIONS.map(({ label, Component: SectionComponent }, i) => (
         /*
          * Snap anchor sits at the TOP of each section.
          * No height constraints — content is as tall as it needs to be.
@@ -164,7 +148,7 @@ const InfinityScroll = ({ initialPath = '/' }) => {
           ref={el => { sectionRefs.current[i] = el; }}
           style={{ scrollSnapAlign: 'start' }}
         >
-          <Component />
+          {createElement(SectionComponent)}
         </div>
       ))}
 
