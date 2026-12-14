@@ -12,6 +12,7 @@ export const metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: 'Mithuneesh Kanagaraj | Portfolio',
   description: 'Computer science student building useful software across full-stack development and applied AI.',
+  icons: { icon: '/favicon.png' },
   openGraph: {
     title: 'Mithuneesh Kanagaraj | Portfolio',
     description: 'Selected projects, experience, and work in software engineering and applied AI.',
